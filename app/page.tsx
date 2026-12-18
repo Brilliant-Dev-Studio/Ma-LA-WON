@@ -2,26 +2,13 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import About from "./about";
+import Insights from "./insights";
+import Academy from "./academy";
+import Courses from "./courses";
 import MarketGallery from "./market";
 
 const sections = {
-  "About Me": {
-    title: "Hi, I’m Ma La Won.",
-    text: "I’m a trader, educator and entrepreneur. I teach traders to build discipline, think through risk and learn from the decisions they make.",
-  },
-  "Trading Academy": {
-    title: "Start with a trading journal",
-    text: "A free exercise for your first lesson. Choose a past trade and write down three things.",
-    items: [
-      "What did you notice before entering?",
-      "What would have changed your mind?",
-      "What will you do differently next time?",
-    ],
-  },
-  "Market Insights": {
-    title: "Market Insights",
-    text: "Gold analysis, weekly market outlooks and economic events will be published here.",
-  },
   "Trading Tools": {
     title: "Trading checklist",
     text: "Review your plan before each trade.",
@@ -57,7 +44,7 @@ function Arrow() {
 
 export default function Home() {
   const [menu, setMenu] = useState(false);
-  const [section, setSection] = useState<Section>("About Me");
+  const [section, setSection] = useState<Section>("Trading Tools");
   const menuButton = useRef<HTMLButtonElement>(null);
   const [ready, setReady] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -120,54 +107,64 @@ export default function Home() {
             className={menu ? "expanded" : ""}
             aria-label="Main"
           >
-            {(
-              [
-                "About Me",
-                "Trading Academy",
-                "Market Insights",
-                "Trading Tools",
-              ] as const
-            ).map((name) => (
-              <button key={name} onClick={() => open(name)}>
-                {name}
-              </button>
-            ))}
+            <a href="#about" onClick={() => setMenu(false)}>
+              About Me
+            </a>
+            <a href="#academy" onClick={() => setMenu(false)}>
+              Trading Academy
+            </a>
+            <a href="#insights" onClick={() => setMenu(false)}>
+              Market Insights
+            </a>
+            <button onClick={() => open("Trading Tools")}>Trading Tools</button>
           </nav>
         </div>
       </header>
-      <main className="hero">
-        <MarketGallery start={ready} />
-        <Image
-          className="portrait"
-          onLoad={() => setReady(true)}
-          onError={() => setReady(true)}
-          src="/ma-la-won.webp"
-          alt="Ma La Won"
-          width={1055}
-          height={1491}
-          sizes="(max-width: 680px) 95vw, 54vw"
-          preload
-        />
-        <div className="intro">
-          <p className="hello">Hi, I’m Ma La Won</p>
-          <h1>
-            Beyond Trading.
-            <br />
-            Beyond Profits.
-          </h1>
-          <div className="actions">
-            <button className="primary" onClick={() => open("Trading Academy")}>
-              <Arrow /> Start Learning for Free
-            </button>
-            <figure className="quote">
-              <blockquote>
-                “I help traders build <em>discipline</em>, understand risk and
-                make <em>thoughtful decisions</em> in the markets.”
-              </blockquote>
-              <figcaption className="signature">Ma La Won</figcaption>
-            </figure>
+      <main>
+        <section className="hero" aria-label="Introduction">
+          <MarketGallery start={ready} />
+          <Image
+            className="portrait"
+            onLoad={() => setReady(true)}
+            onError={() => setReady(true)}
+            src="/ma-la-won.webp"
+            alt="Ma La Won"
+            width={1055}
+            height={1491}
+            sizes="(max-width: 680px) 95vw, 54vw"
+            preload
+          />
+          <div className="intro">
+            <div className="hello">
+              <p>Trader · Educator · Entrepreneur</p>
+              <p className="greeting">Hi, I’m Ma La Won.</p>
+            </div>
+            <h1>
+              Beyond Trading.
+              <br />
+              Beyond Profits.
+            </h1>
+            <div className="actions">
+              <div>
+                <a className="primary" href="#academy">
+                  <Arrow /> Start Learning for Free
+                </a>
+                <p className="values">Education · Discipline · Growth</p>
+              </div>
+              <figure className="quote">
+                <blockquote>
+                  “I help traders build <em>discipline</em>, understand risk and
+                  make <em>thoughtful decisions</em> in the markets.”
+                </blockquote>
+                <figcaption className="signature">Ma La Won</figcaption>
+              </figure>
+            </div>
           </div>
-        </div>
+        </section>
+        <About />
+        <Courses />
+        <Academy />
+        <Insights />
       </main>
       <dialog
         ref={dialog}
@@ -187,15 +184,11 @@ export default function Home() {
           <h2 id="panel-heading">{content.title}</h2>
           <p>{content.text}</p>
           {"items" in content &&
-            content.items.map((item) =>
-              section === "Trading Tools" ? (
-                <label key={item}>
-                  <input type="checkbox" /> {item}
-                </label>
-              ) : (
-                <p key={item}>• {item}</p>
-              ),
-            )}
+            content.items.map((item) => (
+              <label key={item}>
+                <input type="checkbox" /> {item}
+              </label>
+            ))}
         </article>
       </dialog>
     </div>

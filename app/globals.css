@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --section-title-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+  --item-title-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
   --ink: #120a09;
   --wine: #3d1512;
   --paper: #faf8f4;
@@ -61,13 +63,13 @@ nav {
   gap: clamp(24px, 2.6vw, 54px);
   font-size: clamp(16px, 1.27vw, 21px);
 }
-nav button {
+nav :is(button, a) {
   position: relative;
   padding: 12px 0;
   color: #e0dedb;
   transition: color 0.22s;
 }
-nav button::after {
+nav :is(button, a)::after {
   content: "";
   position: absolute;
   inset: auto 0 4px;
@@ -77,10 +79,10 @@ nav button::after {
   transform-origin: left;
   transition: transform 0.25s;
 }
-nav button:is(:hover, :focus-visible) {
+nav :is(button, a):is(:hover, :focus-visible) {
   color: var(--gold);
 }
-nav button:is(:hover, :focus-visible)::after {
+nav :is(button, a):is(:hover, :focus-visible)::after {
   transform: scaleX(1);
 }
 .circle {
@@ -208,10 +210,11 @@ nav button:is(:hover, :focus-visible)::after {
   height: 87%;
   width: auto;
   max-width: none;
-  mask-image: linear-gradient(black 40%, #0007 63%, transparent 90%);
+  mask-image: linear-gradient(black 46%, #000a 65%, transparent 96%);
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
   /* Load sequence (as on the reference site). The header drops in at once;
      everything else waits for the portrait image (.home.ready): portrait
      brightens, cards pop in while the reel spins down, intro text rises last. */
@@ -315,6 +318,14 @@ h1 {
   line-height: 0.99;
   font-weight: 400;
   letter-spacing: -0.052em;
+}
+.display-title {
+  font: 400 var(--section-title-size)/1.06 "Times New Roman", Times, serif;
+  letter-spacing: -0.045em;
+}
+.display-title em {
+  color: var(--gold);
+  font-style: italic;
 }
 .actions {
   margin-top: 22px;
@@ -444,12 +455,12 @@ dialog {
     font-size: 21px;
     border-bottom: 1px solid #ffffff26;
   }
-  nav button {
+  nav :is(button, a) {
     text-align: left;
     border-bottom: 1px solid #ffffff1a;
     padding-block: 15px;
   }
-  nav button::after {
+  nav :is(button, a)::after {
     display: none;
   }
   .portrait {
@@ -486,7 +497,7 @@ dialog {
   .portrait {
     height: min(68%, 139vw);
     top: max(13%, 88px);
-    mask-image: linear-gradient(black 44%, transparent 93%);
+    mask-image: linear-gradient(black 49%, transparent 96%);
   }
   .gallery {
     perspective-origin: 50% 31%;
@@ -526,4 +537,24 @@ dialog {
   .bar { gap: 5px; }
   .circle { padding: 8px 12px; }
   .circle svg { display: none; }
+}
+
+.greeting {
+  font: 400 clamp(19px, 1.65vw, 28px)/1.2 "Times New Roman", Times, serif;
+  text-transform: none;
+  letter-spacing: -.025em;
+  color: var(--paper);
+  margin-top: 13px;
+}
+.values {
+  color: #d8c1b3;
+  font-size: clamp(14px, 1.04vw, 18px);
+  margin-top: 14px;
+}
+@media (max-width: 680px) {
+  .hero { --height: clamp(825px, 110svh, 980px); }
+  .portrait { height: min(58%, 139vw); top: 10%; }
+  .intro { bottom: 4%; }
+  .actions { gap: 10px; }
+  .values { margin-top: 10px; }
 }

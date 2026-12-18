@@ -1,0 +1,141 @@
+.academy {
+  padding-bottom: 36px;
+  background: radial-gradient(ellipse at 70% 45%, #31131180, transparent 68%);
+}
+.chart button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 3px;
+  font-size: 19px;
+}
+.chart figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #b1997445;
+  padding-bottom: 12px;
+  font-size: var(--item-title-size);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.chart figcaption span {
+  font:
+    11px ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.stage {
+  margin-block: 6%;
+}
+.stage svg {
+  width: 100%;
+  display: block;
+  pointer-events: none;
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stage svg {
+    transform: perspective(1100px)
+      translate3d(calc(var(--tilt-x, 0) * 4px), calc(var(--tilt-y, 0) * 3px), 0)
+      rotateX(calc(var(--tilt-y, 0) * -2deg))
+      rotateY(calc(var(--tilt-x, 0) * 2.5deg));
+    transition: transform 450ms ease-out;
+  }
+  .stage:hover svg {
+    transition-duration: 180ms;
+  }
+}
+.chart p {
+  font-size: clamp(19px, 1.6vw, 25px);
+  font-style: italic;
+  min-height: 2.4em;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+.chart button {
+  margin-top: 20px;
+  font-size: 17px;
+  color: var(--gold);
+}
+.chart button:hover {
+  color: white;
+}
+.chart button:focus-visible {
+  outline-color: var(--gold);
+}
+@media (max-width: 760px) {
+  .chart figcaption span {
+    font-size: 9px;
+  }
+}
+.notes {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+.notes textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  background: transparent;
+  border-bottom: 1px solid #b1997445;
+  font:
+    italic 18px/1.4 Georgia,
+    serif;
+  color: var(--paper);
+  margin-top: 5px;
+  scroll-margin-top: 40svh;
+}
+.notes textarea::placeholder {
+  color: #afa59a;
+}
+.notes textarea:focus-visible {
+  outline-color: var(--gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ending {
+    animation: appear 0.6s ease-out both;
+  }
+  .chart svg[data-reveal="waiting"] {
+    opacity: 0;
+  }
+  .chart svg[data-reveal="playing"] {
+    & .candles {
+      animation: unfold 2.2s ease-in-out 0.15s both;
+    }
+    & .mark path {
+      stroke-dasharray: 1;
+      animation: draw 1.2s ease-in-out 1.85s both;
+    }
+    & text {
+      animation: appear 0.9s ease-out 2.25s both;
+    }
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

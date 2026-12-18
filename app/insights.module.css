@@ -1,0 +1,134 @@
+.section {
+  width: min(calc(100% - 2 * var(--edge)), 1520px);
+  margin-inline: auto;
+  padding-block: clamp(56px, 8vw, 138px) 36px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  column-gap: clamp(40px, 8vw, 130px);
+  row-gap: clamp(28px, 3vw, 52px);
+  align-content: center;
+}
+.heading {
+  grid-column: 2;
+  align-self: end;
+}
+.photo {
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  position: relative;
+  align-self: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--ink);
+}
+.photo div {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(135deg, #2b110531, #210b094d), url("/gallery.webp");
+  background-size:
+    100% 100%,
+    303% 202%;
+  opacity: 0;
+  transform: scale(1.055);
+}
+.photo [data-active="true"] {
+  opacity: 1;
+  transform: none;
+}
+.notes {
+  --indent: clamp(35px, 3.4vw, 62px);
+  min-height: clamp(360px, 28vw, 480px);
+}
+.notes article + article {
+  border-top: 1px solid #b1997438;
+}
+.notes button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--indent) 1fr auto;
+  align-items: center;
+  padding-block: clamp(14px, 1.45vw, 26px);
+  font-size: var(--item-title-size);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-align: left;
+}
+.notes button span {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: var(--gold);
+}
+.notes button:is(:hover, [aria-expanded="true"]) {
+  color: var(--gold);
+}
+.notes button[aria-expanded="true"] {
+  cursor: default;
+}
+.notes button[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.notes p {
+  color: #ddcfc5;
+  margin: 0 0 26px var(--indent);
+  max-width: 43ch;
+  font:
+    clamp(16px, 1.28vw, 22px)/1.55 Arial,
+    sans-serif;
+  text-wrap: pretty;
+}
+.top {
+  display: block;
+  width: fit-content;
+  margin: clamp(52px, 7vw, 104px) 0 0 auto;
+  color: #c5afa7;
+}
+.top:hover {
+  color: var(--paper);
+}
+@media (max-width: 760px) {
+  .section {
+    max-width: 530px;
+  }
+  .layout {
+    grid-template-columns: 100%;
+    gap: 22px;
+  }
+  .heading,
+  .photo {
+    grid-area: auto;
+  }
+  .photo {
+    aspect-ratio: 1.7;
+  }
+  .photo div {
+    inset: -35% 0;
+  }
+  .notes {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo div {
+    transition:
+      opacity 0.7s ease,
+      transform 1.2s ease;
+  }
+  .notes button svg {
+    transition: transform 0.4s ease;
+  }
+  .notes p:not([hidden]) {
+    animation: read 0.6s ease-out;
+  }
+}
+@keyframes read {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

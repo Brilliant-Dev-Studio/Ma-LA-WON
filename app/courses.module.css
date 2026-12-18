@@ -1,0 +1,229 @@
+.courses {
+  width: min(calc(100% - 2 * var(--edge)), 1520px);
+  margin-inline: auto;
+  padding-block: clamp(48px, 6vw, 100px);
+}
+.bar,
+.arrows,
+.action,
+.actions {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: clamp(23px, 3vw, 50px);
+}
+.reader em {
+  color: var(--gold);
+}
+.arrows {
+  gap: 8px;
+}
+.arrows button {
+  border: 1px solid #d5b57e85;
+  border-radius: 50%;
+  width: 36px;
+  aspect-ratio: 1;
+  color: var(--paper);
+  font-size: 18px;
+  line-height: 1;
+}
+.arrows button:hover:enabled {
+  background: var(--gold);
+  color: var(--ink);
+}
+.arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.rail {
+  --gap: clamp(14px, 1.7vw, 30px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  --fade: clamp(40px, 5vw, 96px);
+  --shoulder: calc(var(--fade) * 0.35);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(0 0 0 / 72%) var(--shoulder),
+    black var(--fade),
+    black calc(100% - var(--fade)),
+    rgb(0 0 0 / 72%) calc(100% - var(--shoulder)),
+    transparent
+  );
+}
+.cover {
+  width: 100%;
+  min-width: 0;
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: end;
+  overflow: hidden;
+  scroll-snap-align: start;
+  text-align: left;
+  aspect-ratio: 0.92;
+  min-height: 325px;
+  border-radius: 6px;
+  padding: clamp(21px, 2vw, 40px);
+}
+.cover:focus-visible {
+  outline-offset: -4px;
+}
+.photo,
+.cover::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.photo {
+  background-image: url("/gallery.webp");
+  background-size: 303% 202%;
+  filter: saturate(0.78);
+}
+.cover::after {
+  content: "";
+  background:
+    linear-gradient(155deg, #10050380, transparent 40%),
+    linear-gradient(transparent 15%, #10060448 36%, #100604ed 89%);
+}
+.index {
+  margin-bottom: auto;
+  font:
+    italic clamp(24px, 2.2vw, 42px)/1 "Times New Roman",
+    serif;
+  letter-spacing: -0.04em;
+}
+.meta {
+  font: clamp(10px, 0.78vw, 14px)/1.4 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #f3d8aa;
+}
+.title {
+  font-size: var(--item-title-size);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  max-width: 11ch;
+  margin: 12px 0 24px;
+  text-wrap: balance;
+}
+.action {
+  width: 100%;
+  justify-content: space-between;
+  font-size: clamp(17px, 1.35vw, 24px);
+  color: #f6e6ce;
+}
+.action span {
+  font-size: 1.35em;
+}
+.cover progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  accent-color: var(--gold);
+}
+.reader {
+  width: min(92%, 590px);
+  background: #21120f;
+  color: var(--paper);
+  border-radius: 9px;
+}
+.reader h2 {
+  font:
+    normal clamp(32px, 4vw, 48px)/1.04 "Times New Roman",
+    serif;
+  letter-spacing: -0.04em;
+}
+.reader p {
+  font-size: 16px;
+  color: #e5d8ce;
+  line-height: 1.55;
+}
+.reader em {
+  font:
+    italic 22px "Times New Roman",
+    serif;
+  margin-right: 6px;
+}
+.actions {
+  gap: 12px;
+  color: var(--gold);
+  margin-top: 32px;
+  font:
+    20px "Times New Roman",
+    serif;
+}
+.actions button:last-child {
+  margin-left: auto;
+}
+.actions button:hover {
+  color: white;
+}
+@media (max-width: 1000px) {
+  .rail {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+}
+@media (max-width: 640px) {
+  .rail {
+    grid-auto-columns: 88%;
+  }
+  .cover {
+    min-height: 310px;
+  }
+  .arrows {
+    gap: 5px;
+  }
+  .arrows button {
+    width: 30px;
+    font-size: 16px;
+  }
+  .reader article {
+    padding: 46px 22px 28px;
+  }
+  .actions {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rail {
+    scroll-behavior: smooth;
+  }
+  .photo {
+    transition: transform 0.9s ease;
+  }
+  .cover:is(:hover, :focus-visible) .photo {
+    transform: scale(1.06);
+  }
+  .bar h2 {
+    translate: 0 calc(var(--depth, 0) * 18px);
+  }
+  .courses[data-reveal="waiting"]:not(:focus-within) .rail {
+    opacity: 0;
+  }
+  .courses[data-reveal="playing"] .rail {
+    animation: enter 1.45s ease-out both;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
