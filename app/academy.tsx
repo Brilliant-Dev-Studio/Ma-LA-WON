@@ -1,4 +1,5 @@
-import { useParallax } from "./use-parallax";
+"use client";
+import Link from "next/link";
 import { useReveal } from "./use-reveal";
 import { useState } from "react";
 import editorial from "./editorial.module.css";
@@ -14,7 +15,7 @@ const pauseAt = 17;
 // Oblique projection keeps the price axis fixed while the depth axis moves.
 const restingView = { dx: 4, dy: 3.5 };
 
-function Journal() {
+export function Journal() {
   const [{ dx, dy }, setView] = useState(restingView);
   const chart = useReveal<SVGSVGElement>();
   const [revealed, setRevealed] = useState(false);
@@ -233,7 +234,6 @@ function Journal() {
 
 export default function Academy() {
   const lesson = useReveal<HTMLDivElement>();
-  useParallax(lesson);
   return (
     <section
       id="chart-practice"
@@ -256,9 +256,9 @@ export default function Academy() {
             Then reveal the rest of the chart. Would you describe that same
             candle differently now?
           </p>
-          <a className={editorial.link} href="#practice">
-            Write a practice note <span aria-hidden="true">↓</span>
-          </a>
+          <Link className={editorial.link} href="/practice">
+            Open full practice <span aria-hidden="true">↗</span>
+          </Link>
         </div>
         <Journal />
       </div>

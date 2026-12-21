@@ -1,0 +1,175 @@
+.page {
+  padding-top: clamp(110px, 9vw, 158px);
+}
+.hero,
+.syllabus {
+  display: grid;
+  grid-template-columns: 0.83fr 1.17fr;
+  gap: clamp(36px, 6vw, 94px);
+  align-items: center;
+  margin-top: clamp(30px, 3vw, 54px);
+}
+.hero h1 {
+  font-size: clamp(30px, 2.85vw, 42px);
+  max-width: 15ch;
+  line-height: 1;
+}
+.byline {
+  font: 400 16px/1.4 var(--text-face);
+  color: var(--gold);
+  margin: 17px 0 30px;
+}
+.begin {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 20px 10px 24px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 32px;
+  font-size: var(--action-size);
+}
+.begin span {
+  font-size: 1.3em;
+}
+.begin:hover {
+  background: var(--gold);
+}
+.player {
+  position: relative;
+  aspect-ratio: 16/9;
+  isolation: isolate;
+  min-width: 0;
+  background: #190d0a;
+  border-radius: 7px;
+}
+.player video,
+.poster {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  position: absolute;
+  inset: 0;
+}
+.poster {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  text-align: left;
+  padding: clamp(14px, 2vw, 34px);
+  background-image:
+    linear-gradient(transparent, #12060444 50%, #0e0504eb),
+    var(--cover, url("/gallery.webp"));
+  background-size:
+    100% 100%,
+    303% auto;
+  font-size: clamp(16px, 1.3vw, 20px);
+  letter-spacing: -0.025em;
+}
+.poster[data-course="journal"] {
+  --cover: url("/journal-poster.webp");
+  background-size:
+    100% 100%,
+    cover;
+  background-position: center;
+}
+.poster[data-course="candles"] {
+  background-position:
+    center,
+    0% 85%;
+}
+.poster[data-course="patterns"] {
+  background-position:
+    center,
+    0% 15%;
+}
+.poster[data-course="review"] {
+  background-position:
+    center,
+    50% 15%;
+}
+.poster svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(46px, 5vw, 76px);
+  height: auto;
+}
+.poster small {
+  font: 14px/1.8 var(--text-face);
+  color: var(--gold);
+}
+.poster:hover svg {
+  color: var(--gold);
+}
+.syllabus {
+  align-items: start;
+  margin-top: clamp(70px, 8vw, 132px);
+}
+.syllabus p {
+  max-width: 34ch;
+}
+.syllabus summary {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+  cursor: pointer;
+  font: 500 var(--item-title-size)/1.18 var(--display-face);
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  padding-block: 20px;
+}
+.syllabus summary::-webkit-details-marker {
+  display: none;
+}
+.syllabus details {
+  border-bottom: 1px solid #d5b57e40;
+}
+.syllabus summary:after {
+  content: "+";
+  color: var(--gold);
+  margin-left: auto;
+}
+.syllabus details[open] summary:after {
+  content: "−";
+}
+.number {
+  color: var(--gold);
+  font-style: normal;
+  font-size: 0.78em;
+}
+.syllabus details p {
+  margin: 0 0 24px;
+  max-width: 48ch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster svg,
+  .begin {
+    transition:
+      color 0.3s,
+      background-color 0.3s,
+      scale 0.35s;
+  }
+  .poster:hover svg {
+    scale: 1.08;
+  }
+}
+@media (max-width: 800px) {
+  .hero,
+  .syllabus {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .player {
+    grid-row: 1;
+  }
+  .hero h1 {
+    max-width: none;
+  }
+  .syllabus summary {
+    gap: 12px;
+  }
+  .page {
+    max-width: 600px;
+  }
+}

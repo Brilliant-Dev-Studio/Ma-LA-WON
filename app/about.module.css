@@ -29,9 +29,7 @@
   margin-top: clamp(24px, 2.2vw, 36px);
 }
 .detail p {
-  font:
-    clamp(16px, 1.28vw, 22px)/1.55 Arial,
-    sans-serif;
+  font: var(--body-size)/1.55 var(--text-face);
   max-width: 45ch;
   text-wrap: pretty;
   color: #ddcfc5;
@@ -42,7 +40,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 5/4;
-  translate: 0 calc(var(--depth, 0) * 20px);
+  translate: 0 var(--drift, 0px);
+  transition: translate 240ms ease-out;
 }
 .book video {
   display: block;
@@ -54,9 +53,7 @@
   position: absolute;
   bottom: 0;
   right: 3%;
-  font:
-    14px "Times New Roman",
-    serif;
+  font: 14px var(--display-face);
   color: var(--gold);
   opacity: 0;
 }

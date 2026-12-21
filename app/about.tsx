@@ -1,12 +1,12 @@
+"use client";
+import Link from "next/link";
 import JournalBook from "./journal-book";
-import { useParallax } from "./use-parallax";
 import { useReveal } from "./use-reveal";
 import styles from "./about.module.css";
 import editorial from "./editorial.module.css";
 
 export default function About() {
   const section = useReveal<HTMLElement>();
-  useParallax(section);
   return (
     <section
       ref={section}
@@ -27,9 +27,9 @@ export default function About() {
           remember what I could actually see when I made the decision. That’s
           how I start my lessons, too.
         </p>
-        <a className={editorial.link} href="#academy">
-          Try it with me <span aria-hidden="true">↓</span>
-        </a>
+        <Link className={editorial.link} href="/about">
+          More about me <span aria-hidden="true">↗</span>
+        </Link>
       </div>
     </section>
   );

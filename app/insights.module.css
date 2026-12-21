@@ -53,15 +53,13 @@
   grid-template-columns: var(--indent) 1fr auto;
   align-items: center;
   padding-block: clamp(14px, 1.45vw, 26px);
-  font-size: var(--item-title-size);
-  letter-spacing: -0.035em;
+  font: 500 var(--item-title-size)/1.18 var(--display-face);
+  letter-spacing: -0.018em;
   line-height: 1.1;
   text-align: left;
 }
 .notes button span {
-  font:
-    12px ui-monospace,
-    monospace;
+  font: 12px var(--text-face);
   color: var(--gold);
 }
 .notes button:is(:hover, [aria-expanded="true"]) {
@@ -77,9 +75,7 @@
   color: #ddcfc5;
   margin: 0 0 26px var(--indent);
   max-width: 43ch;
-  font:
-    clamp(16px, 1.28vw, 22px)/1.55 Arial,
-    sans-serif;
+  font: var(--body-size)/1.55 var(--text-face);
   text-wrap: pretty;
 }
 .top {
@@ -130,5 +126,14 @@
   from {
     opacity: 0;
     transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo,
+  .notes,
+  .top {
+    translate: 0 var(--drift);
+    transition: translate 240ms ease-out;
   }
 }

@@ -8,7 +8,7 @@
   gap: 20px;
   border-bottom: 1px solid currentColor;
   padding-bottom: 3px;
-  font-size: 19px;
+  font-size: 16px;
 }
 .chart figcaption {
   display: flex;
@@ -16,14 +16,12 @@
   align-items: baseline;
   border-bottom: 1px solid #b1997445;
   padding-bottom: 12px;
-  font-size: var(--item-title-size);
+  font: 500 var(--item-title-size)/1.18 var(--display-face);
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.018em;
 }
 .chart figcaption span {
-  font:
-    11px ui-monospace,
-    monospace;
+  font: 11px var(--text-face);
   text-transform: uppercase;
   letter-spacing: 0.07em;
 }
@@ -48,8 +46,8 @@
   }
 }
 .chart p {
-  font-size: clamp(19px, 1.6vw, 25px);
-  font-style: italic;
+  font-size: var(--body-size);
+  font-style: normal;
   min-height: 2.4em;
   line-height: 1.2;
   text-wrap: pretty;
@@ -81,9 +79,7 @@
   resize: vertical;
   background: transparent;
   border-bottom: 1px solid #b1997445;
-  font:
-    italic 18px/1.4 Georgia,
-    serif;
+  font: 16px/1.45 var(--text-face);
   color: var(--paper);
   margin-top: 5px;
   scroll-margin-top: 40svh;
@@ -137,5 +133,12 @@
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .academy .chart {
+    translate: 0 var(--drift);
+    transition: translate 240ms ease-out;
   }
 }

@@ -1,31 +1,14 @@
+"use client";
+import Link from "next/link";
 import { useState } from "react";
 import { useReveal } from "./use-reveal";
-import { useParallax } from "./use-parallax";
 import editorial from "./editorial.module.css";
 import styles from "./insights.module.css";
 
-const notes = [
-  {
-    topic: "Gold Analysis",
-    position: "100% 0%",
-    text: "Gold briefly trades above yesterday’s high, then closes below it. Cover the next candle. What would you write in your journal about the buyers who arrived at that high?",
-  },
-  {
-    topic: "Weekly Outlook",
-    position: "50% 100%",
-    text: "Mark last week’s high and low. Sketch two possible openings for Monday, one inside that range and one outside it. What would you look for by Friday to tell those stories apart?",
-  },
-  {
-    topic: "Economic Events",
-    position: "0% 100%",
-    text: "Pick an inflation release on the calendar. Mark the announcement time on a chart, then compare the first five minutes with the end of the hour. Did the initial move last?",
-  },
-];
-
+import { notes } from "./notes";
 export default function Insights() {
   const [active, setActive] = useState(0);
   const heading = useReveal<HTMLDivElement>();
-  useParallax(heading);
 
   return (
     <section
@@ -41,10 +24,10 @@ export default function Insights() {
           </h2>
         </div>
         <div className={styles.photo} aria-hidden="true">
-          {notes.map(({ topic, position }, index) => (
+          {notes.map(({ topic, imageStyle }, index) => (
             <div
               key={topic}
-              style={{ backgroundPosition: position }}
+              style={imageStyle}
               data-active={active === index}
             />
           ))}
@@ -85,9 +68,9 @@ export default function Insights() {
           })}
         </div>
       </div>
-      <a className={styles.top} href="#home">
-        Back to top ↑
-      </a>
+      <Link className={styles.top} href="/insights">
+        Read all market notes ↗
+      </Link>
     </section>
   );
 }

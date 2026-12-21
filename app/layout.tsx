@@ -1,11 +1,15 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Mrs_Saint_Delafield } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./site.css";
+import Navigation from "./navigation";
+import Footer from "./footer";
 
 // Handwritten face for the signature under the hero quote.
-const signature = Mrs_Saint_Delafield({
+const signature = localFont({
   weight: "400",
-  subsets: ["latin"],
+  src: "./fonts/mrs-saint-delafield-latin.woff2",
   variable: "--font-signature",
 });
 
@@ -19,7 +23,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={signature.variable}>
-      <body>{children}</body>
+      <body id="home">
+        <Suspense fallback={null}>
+          <Navigation />
+        </Suspense>
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

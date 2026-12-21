@@ -15,9 +15,7 @@
 }
 .title ~ p {
   color: #ddcfc5;
-  font:
-    clamp(16px, 1.28vw, 22px)/1.55 Arial,
-    sans-serif;
+  font: var(--body-size)/1.55 var(--text-face);
   max-width: 39ch;
   margin-top: 1em;
   text-wrap: pretty;
@@ -28,7 +26,7 @@
   gap: 18px;
   margin-top: 28px;
   color: var(--gold);
-  font-size: clamp(19px, 1.5vw, 26px);
+  font-size: var(--action-size);
 }
 .link span {
   transition: transform 0.25s;
@@ -127,23 +125,24 @@
 
 /* Individual translate keeps scroll motion independent of the one-time reveal. */
 @media (prefers-reduced-motion: no-preference) {
-  .motion {
-    --travel: calc(var(--depth, 0) * clamp(18px, 3vw, 46px));
+  .motion h2,
+  .motion :is(h3, p) > :is(span, em),
+  .motion > div > p,
+  .motion h3 ~ p,
+  .motion .link {
+    transition: translate 240ms ease-out;
   }
   .motion h2 {
-    translate: 0 calc(var(--travel) * 0.78);
+    translate: 0 calc(var(--float) * 0.78);
   }
-  .motion :is(h3, p) > span {
-    translate: calc(var(--travel) * 0.45) var(--travel);
-  }
-  .motion :is(h3, p) > em {
-    translate: calc(var(--travel) * -0.55) var(--travel);
+  .motion :is(h3, p) > :is(span, em) {
+    translate: 0 var(--float);
   }
   .motion > div > p,
   .motion h3 ~ p {
-    translate: 0 calc(var(--travel) * 0.65);
+    translate: 0 calc(var(--float) * 0.65);
   }
   .motion .link {
-    translate: 0 calc(var(--travel) * 0.42);
+    translate: 0 calc(var(--float) * 0.42);
   }
 }

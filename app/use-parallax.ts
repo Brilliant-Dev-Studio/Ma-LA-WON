@@ -1,42 +1,50 @@
-import { useEffect, type RefObject } from "react";
+"use client";
 
-export function useParallax(ref: RefObject<HTMLElement | null>) {
+import { useEffect } from "react";
+
+// Measure stationary containers and translate only their children.
+export default function HomeParallax() {
   useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>(".landing section, .siteFooter"),
+    );
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
     function update() {
       frame = 0;
-      if (!node) return;
-      const { top, height } = node.getBoundingClientRect();
-      // Centered in the viewport is the original layout, with bounded travel.
-      const progress =
-        (2 * top + height - innerHeight) / (innerHeight + height);
-      node.style.setProperty(
-        "--depth",
-        String(Math.max(-1, Math.min(1, progress))),
-      );
+      const viewport = window.innerHeight;
+      const depths = sections.map((section) => {
+        const { top, height } = section.getBoundingClientRect();
+        const progress = (2 * top + height - viewport) / (viewport + height);
+        return Math.max(-1, Math.min(1, progress)).toFixed(4);
+      });
+      sections.forEach((section, i) => {
+        if (section.style.getPropertyValue("--depth") !== depths[i]) {
+          section.style.setProperty("--depth", depths[i]);
+        }
+      });
     }
 
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
     }
 
+    const observer = new ResizeObserver(schedule);
     function stop() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      observer.disconnect();
       cancelAnimationFrame(frame);
       frame = 0;
-      node?.style.removeProperty("--depth");
+      sections.forEach((section) => section.style.removeProperty("--depth"));
     }
 
     function sync() {
       if (reduced.matches) return stop();
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
+      sections.forEach((section) => observer.observe(section));
       schedule();
     }
 
@@ -46,5 +54,7 @@ export function useParallax(ref: RefObject<HTMLElement | null>) {
       stop();
       reduced.removeEventListener("change", sync);
     };
-  }, [ref]);
+  }, []);
+
+  return null;
 }
