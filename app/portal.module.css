@@ -13,20 +13,21 @@
 .login {
   max-width: 980px;
 }
-.photo {
-  position: relative;
+.market {
   height: clamp(520px, 65vh, 660px);
+  min-width: 0;
+  pointer-events: none;
 }
-.photo img {
-  object-fit: cover;
-  object-position: 50% 30%;
-  border-radius: 8px;
+.market canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-.photo span {
-  position: absolute;
-  bottom: 6%;
-  right: 8%;
-  text-shadow: 0 1px 6px #000;
+.market:has(canvas[hidden]) {
+  background: url("/market-coin.webp") center / contain no-repeat;
+}
+.market canvas[hidden] {
+  display: none;
 }
 .tabs {
   display: flex;
@@ -66,12 +67,26 @@
   width: 100%;
   display: block;
   padding: 12px 14px;
-  background: #140b09;
+  --field-bg: #140b09;
+  background: var(--field-bg);
   border: 1px solid #d5b57e65;
   border-radius: 6px;
   color: var(--paper);
   font-size: 16px;
   margin-top: 7px;
+}
+.login input {
+  color-scheme: dark;
+  caret-color: var(--gold);
+}
+.login input:is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 1000px var(--field-bg);
+  -webkit-text-fill-color: var(--paper);
+}
+.login input:focus {
+  border-color: var(--gold);
+  outline: 2px solid #d5b57e40;
+  outline-offset: 2px;
 }
 .password {
   position: relative;
@@ -124,7 +139,7 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .photo {
+  .market {
     display: none;
   }
   .login,

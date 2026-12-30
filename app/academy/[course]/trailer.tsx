@@ -18,32 +18,36 @@ export default function Trailer({
   id,
   onError,
   onEnded,
+  nativeControls = false,
+  src,
 }: {
   title: string;
   id: string;
   onError: () => void;
   onEnded: () => void;
+  nativeControls?: boolean;
+  src?: string;
 }) {
-  // This component mounts only after the user presses Watch course trailer.
   const player = useRef<MediaPlayerInstance>(null);
   const requested = useRef(false);
   return (
     <MediaPlayer
       className={styles.trailer}
-      title={title + " course trailer"}
-      src={"/trailers/" + id + ".mp4"}
+      title={src ? title : title + " course trailer"}
+      src={src ?? "/trailers/" + id + ".mp4"}
       ref={player}
       onCanPlay={() => {
         if (requested.current) return;
         requested.current = true;
         player.current?.play().catch(() => player.current?.el?.focus());
       }}
+      controls={nativeControls}
       playsInline
       onError={onError}
       onEnded={onEnded}
     >
       <MediaProvider />
-      <DefaultVideoLayout icons={defaultLayoutIcons} />
+      {!nativeControls && <DefaultVideoLayout icons={defaultLayoutIcons} />}
     </MediaPlayer>
   );
 }

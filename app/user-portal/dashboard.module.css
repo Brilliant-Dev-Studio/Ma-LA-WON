@@ -218,7 +218,8 @@
   align-items: flex-end;
   gap: 12px;
 }
-.intro h1 {
+.intro h1,
+.intro h2 {
   font:
     italic 400 clamp(28px, 3vw, 46px)/1.16 Georgia,
     serif;
@@ -425,4 +426,74 @@
   .card:hover .image {
     scale: 1;
   }
+}
+
+.breakdowns {
+  min-width: 0;
+  padding-bottom: 54px;
+}
+.breakdowns .intro {
+  margin-top: 32px;
+}
+.clip {
+  display: block;
+  scroll-snap-align: start;
+}
+.preview {
+  display: block;
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  border: 1px solid #ffffff22;
+}
+.preview span,
+.preview b {
+  position: absolute;
+  background: #100a09df;
+  border-radius: 5px;
+  font-size: 12px;
+  padding: 4px 8px;
+  line-height: 1.2;
+}
+.preview span {
+  top: 11px;
+  left: 11px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--gold);
+}
+.preview b {
+  bottom: 10px;
+  right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.preview svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  stroke: none;
+  color: var(--paper);
+}
+.clip h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 13px 0 5px;
+}
+.clip small {
+  font-size: 13px;
+  color: #c9b7ab;
+}
+.clip:hover,
+.clip:focus-visible {
+  color: var(--gold);
+}
+.clip:is(:hover, :focus-visible) .preview {
+  border-color: var(--gold);
 }

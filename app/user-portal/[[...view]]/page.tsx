@@ -1,3 +1,5 @@
+import { breakdowns } from "../breakdowns";
+import Watch from "../watch";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { viewer } from "../../account";
@@ -25,6 +27,17 @@ export default async function Portal({
   const user = await viewer();
   if (!user) redirect("/login");
   const tab = (await params).view?.join("/") ?? "";
+  const course = [...courses, ...breakdowns].find(
+    (c) => tab === "watch/" + c.id,
+  );
+  if (course) {
+    return (
+      <>
+        <PortalHeader name={user.name} tab="watch" />
+        <Watch key={course.id} courseId={course.id} />
+      </>
+    );
+  }
   if (!tabs.some(([id]) => tab === id)) notFound();
   const { progress } = user;
   const total = courses.reduce((n, c) => n + c.lessons.length, 0);
@@ -53,7 +66,7 @@ export default async function Portal({
                   <Link
                     key={c.id}
                     className={styles.row}
-                    href={"/academy/" + c.id + "/learn"}
+                    href={"/user-portal/watch/" + c.id}
                   >
                     <span>{c.title}</span>
                     <small>
