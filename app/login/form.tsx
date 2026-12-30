@@ -47,7 +47,13 @@ function Fields({ signup }: { signup: boolean }) {
       {signup && (
         <label>
           Your name
-          <input name="name" autoComplete="name" required maxLength={60} />
+          <input
+            name="name"
+            autoComplete="name"
+            placeholder="Enter your name"
+            required
+            maxLength={60}
+          />
         </label>
       )}
       <label>
@@ -56,6 +62,7 @@ function Fields({ signup }: { signup: boolean }) {
           name="email"
           type="email"
           autoComplete="email"
+          placeholder="you@example.com"
           required
           maxLength={254}
         />
@@ -68,7 +75,9 @@ function Fields({ signup }: { signup: boolean }) {
             type={show ? "text" : "password"}
             name="password"
             autoComplete={signup ? "new-password" : "current-password"}
-            placeholder={signup ? "At least 10 characters" : undefined}
+            placeholder={
+              signup ? "At least 10 characters" : "Enter your password"
+            }
             minLength={10}
             maxLength={128}
             required
