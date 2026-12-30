@@ -1,4 +1,5 @@
 "use client";
+import { useAccount } from "./account-context";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,6 +30,7 @@ export function Arrow() {
 export default function Navigation() {
   const [menu, setMenu] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const user = useAccount();
   const path = usePathname();
   return (
     <header
@@ -46,14 +48,23 @@ export default function Navigation() {
         <Link href="/" className="brand" onClick={() => setMenu(false)}>
           <Image src="/icon.svg" alt="Ma La Won" width={84} height={27} />
         </Link>
-        <Link
-          className="circle"
-          href="/inner-circle"
-          aria-current={path === "/inner-circle" ? "page" : undefined}
-          onClick={() => setMenu(false)}
-        >
-          Inner Circle <Arrow />
-        </Link>
+        <div className="accountLinks">
+          <Link
+            className="circle"
+            href="/inner-circle"
+            aria-current={path === "/inner-circle" ? "page" : undefined}
+            onClick={() => setMenu(false)}
+          >
+            Inner Circle <Arrow />
+          </Link>
+          <Link
+            className="accountLink"
+            href={user ? "/user-portal" : "/login"}
+            onClick={() => setMenu(false)}
+          >
+            {user ? "My Portal" : "Login / Signup"}
+          </Link>
+        </div>
         <button
           ref={menuButton}
           className="toggle"

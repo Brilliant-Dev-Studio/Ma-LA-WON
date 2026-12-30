@@ -1,12 +1,15 @@
 "use client";
+import { useAccount } from "../account-context";
 import { useEffect, useRef, useState } from "react";
 const prompts = [
   "I can explain my reason for entering.",
   "I have defined my maximum risk.",
   "I have written down my exit plan.",
 ];
-const key = "mlw-journal-draft";
+
 export default function Checklist() {
+  const user = useAccount();
+  const key = "mlw-journal-draft" + (user ? "-" + user.id : "");
   const field = useRef<HTMLTextAreaElement>(null);
   const [status, setStatus] = useState("");
   useEffect(() => {
@@ -17,7 +20,7 @@ export default function Checklist() {
       note.readOnly = true;
       note.placeholder = "Browser storage unavailable.";
     }
-  }, []);
+  }, [key]);
   return (
     <div className="spread workspace">
       <form>

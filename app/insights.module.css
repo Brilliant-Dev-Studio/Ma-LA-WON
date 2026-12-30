@@ -118,22 +118,56 @@
   .notes button svg {
     transition: transform 0.4s ease;
   }
-  .notes p:not([hidden]) {
-    animation: read 0.6s ease-out;
-  }
 }
-@keyframes read {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .photo,
   .notes,
   .top {
     translate: 0 var(--drift);
     transition: translate 240ms ease-out;
+  }
+}
+.heading {
+  position: relative;
+  padding-right: 44px;
+}
+.toggle {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  width: 34px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d5b57e85;
+  border-radius: 50%;
+  color: var(--gold);
+}
+.toggle:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+.body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.body > div {
+  overflow: hidden;
+}
+.body[aria-hidden="false"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .body {
+    transition:
+      grid-template-rows 0.75s ease,
+      opacity 0.5s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    display: none;
   }
 }

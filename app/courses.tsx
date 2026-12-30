@@ -2,7 +2,7 @@
 import CourseArrow from "./course-arrow";
 import CourseCover from "./course-cover";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useMarquee } from "./use-marquee";
 import { useReveal } from "./use-reveal";
 import styles from "./courses.module.css";
 
@@ -10,31 +10,8 @@ import { courses } from "./course-data";
 import { useProgress } from "./progress";
 export default function Courses() {
   const gallery = useReveal<HTMLElement>();
-  const rail = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ start: true, end: false });
+  const { rail, paused, toggle, move } = useMarquee();
   const progress = useProgress();
-  useEffect(() => {
-    const row = rail.current!;
-    const measure = () =>
-      setEdges({
-        start: row.scrollLeft < 2,
-        end: row.scrollLeft + row.clientWidth >= row.scrollWidth - 2,
-      });
-    const observer = new ResizeObserver(measure);
-    observer.observe(row);
-    row.addEventListener("scroll", measure);
-    return () => {
-      observer.disconnect();
-      row.removeEventListener("scroll", measure);
-    };
-  }, []);
-  function move(direction: number) {
-    const row = rail.current!;
-    const stride =
-      row.children[1].getBoundingClientRect().left -
-      row.children[0].getBoundingClientRect().left;
-    row.scrollBy({ left: direction * stride });
-  }
   return (
     <section
       id="academy"
@@ -50,18 +27,31 @@ export default function Courses() {
           </h2>
         </div>
         <div className={styles.arrows}>
-          <button
-            aria-label="Previous courses"
-            disabled={edges.start}
-            onClick={() => move(-1)}
-          >
+          <button aria-label="Previous courses" onClick={() => move(-1)}>
             <CourseArrow direction="left" />
           </button>
           <button
-            aria-label="Next courses"
-            disabled={edges.end}
-            onClick={() => move(1)}
+            className={styles.toggle}
+            aria-label={
+              paused ? "Resume course scrolling" : "Pause course scrolling"
+            }
+            onClick={toggle}
           >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              fill="currentColor"
+            >
+              <path
+                d={
+                  paused ? "M4 2L14 8L4 14Z" : "M4 2h2.5v12H4zM9.5 2H12v12H9.5z"
+                }
+              />
+            </svg>
+          </button>
+          <button aria-label="Next courses" onClick={() => move(1)}>
             <CourseArrow direction="right" />
           </button>
         </div>

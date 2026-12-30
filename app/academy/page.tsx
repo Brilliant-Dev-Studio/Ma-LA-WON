@@ -9,7 +9,7 @@ export default function Page() {
         Free <em>Courses</em>
       </h1>
       <p className="copy">
-        Choose a course to begin. Lesson progress is saved in this browser.
+        Choose a course to begin. Log in to keep your progress across devices.
       </p>
       <Library />
       <Link className="more" href="/practice">

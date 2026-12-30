@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./site.css";
-import Navigation from "./navigation";
+import SiteFrame from "./site-frame";
+import { viewer } from "./account";
+import { Account } from "./account-context";
 import Footer from "./footer";
 
 // Handwritten face for the signature under the hero quote.
@@ -20,15 +22,23 @@ export const metadata: Metadata = {
     "Learn about trading, discipline and responsible decision-making with Ma La Won.",
 };
 
+async function Session({ children }: { children: React.ReactNode }) {
+  const user = await viewer();
+  return (
+    <Account value={user} key={user?.id ?? "guest"}>
+      {children}
+    </Account>
+  );
+}
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={signature.variable}>
       <body id="home">
         <Suspense fallback={null}>
-          <Navigation />
+          <Session>
+            <SiteFrame footer={<Footer />}>{children}</SiteFrame>
+          </Session>
         </Suspense>
-        {children}
-        <Footer />
       </body>
     </html>
   );

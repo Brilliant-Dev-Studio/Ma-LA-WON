@@ -1,6 +1,8 @@
+import { viewer } from "../account";
 import Link from "next/link";
 export const metadata = { title: "Inner Circle | Ma La Won" };
-export default function Page() {
+export default async function Page() {
+  const user = await viewer();
   return (
     <main className="inside letter">
       <p className="hello">A preview · First edition coming soon</p>
@@ -20,6 +22,9 @@ export default function Page() {
         still make sense to you.
       </p>
       <p className="signature">Ma La Won</p>
+      <Link href={user ? "/user-portal" : "/login"} className="more">
+        {user ? "My Portal" : "Login / Signup for free"} →
+      </Link>
       <Link href="/academy/journal" className="more">
         Start a trading journal →
       </Link>

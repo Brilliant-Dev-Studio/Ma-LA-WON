@@ -1,5 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
+import { useAccount } from "../../account-context";
+import { recordLesson } from "../../actions";
 import Link from "next/link";
 import type { courses } from "../../course-data";
 import { useProgress, complete } from "../../progress";
@@ -8,6 +10,9 @@ export default function Reader({
 }: {
   course: (typeof courses)[number];
 }) {
+  const user = useAccount();
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
   const done = useProgress()[course.id] ?? 0;
   const [current, setCurrent] = useState<number | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -50,13 +55,33 @@ export default function Reader({
           <>
             <p className="copy">{lesson[1]}</p>
             <p className="exercise">{lesson[2]}</p>
+            {failed && (
+              <p role="alert">
+                Progress could not be saved. Log in again or retry.
+              </p>
+            )}
             <div className="links">
               {step > 0 && (
                 <button onClick={() => go(step - 1)}>← Previous</button>
               )}
               <button
-                onClick={() => {
-                  complete(course.id, step + 1);
+                disabled={saving}
+                onClick={async () => {
+                  if (user) {
+                    setSaving(true);
+                    setFailed(false);
+                    try {
+                      if (!(await recordLesson(user.id, course.id, step + 1))) {
+                        setFailed(true);
+                        return;
+                      }
+                    } catch {
+                      setFailed(true);
+                      return;
+                    } finally {
+                      setSaving(false);
+                    }
+                  } else complete(course.id, step + 1);
                   go(step + 1);
                 }}
               >

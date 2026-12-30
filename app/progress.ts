@@ -1,5 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { useAccount } from "./account-context";
 import { courses } from "./course-data";
 const key = "mlw-course-progress-v1";
 let fallback: string | undefined;
@@ -37,7 +38,9 @@ function parse(raw: string) {
   return progress;
 }
 export function useProgress() {
-  return parse(useSyncExternalStore(subscribe, read, () => "{}"));
+  const user = useAccount();
+  const guest = useSyncExternalStore(subscribe, read, () => "{}");
+  return user?.progress ?? parse(guest);
 }
 export function complete(id: string, count: number) {
   const progress = parse(read());

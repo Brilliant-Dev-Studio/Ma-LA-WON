@@ -37,11 +37,6 @@ export default function CourseCover({ item, index, done, expanded }: Props) {
           ))}
         </span>
       </span>
-      <span className={styles.meter} aria-hidden="true">
-        {item.lessons.map(([name], i) => (
-          <i key={name} data-done={i < done} />
-        ))}
-      </span>
       <span className={styles.action}>
         Course details & trailer
         <span>
